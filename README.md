@@ -1,10 +1,10 @@
-# Meal Mate v10 🍽️
+# Meal Mate v10
 
 A comprehensive meal planning and recipe management web application that helps users discover, plan, and track their meals with personalized recommendations.
 
 ## Features
 
-### 🍳 Core Functionality
+### Core Functionality
 - **Recipe Discovery**: Browse recipes by cuisine, difficulty, and dietary preferences
 - **Personalized Recommendations**: AI-powered recipe suggestions based on user preferences
 - **Meal Planning**: Create weekly meal plans with shopping lists
@@ -12,13 +12,13 @@ A comprehensive meal planning and recipe management web application that helps u
 - **Dietary Preferences**: Filter recipes by dietary restrictions and allergies
 - **Nutrition Tracking**: Detailed nutritional information for all recipes
 
-### 👤 User Management
+### User Management
 - **User Profiles**: Customizable profiles with cooking experience levels
 - **Allergy Management**: Track and avoid allergens
 - **Available Ingredients**: Mark ingredients you have on hand
 - **Cuisine Preferences**: Set preferred cuisines and cooking styles
 
-### 🎨 User Interface
+### User Interface
 - **Responsive Design**: Works seamlessly on desktop, tablet, and mobile
 - **Modern UI**: Clean, intuitive interface with enhanced user experience
 - **Interactive Elements**: Smooth animations and user-friendly interactions
@@ -70,7 +70,7 @@ meal-mate-v10/
 - **Backend**: Supabase (PostgreSQL database, authentication, real-time features)
 - **Styling**: Custom CSS with modern design principles
 - **Authentication**: Supabase Auth with social login support
-- **Database**: Supabase 
+- **Database**: Supabase
 
 ## Database Schema
 
@@ -103,4 +103,4 @@ meal-mate-v10/
 
 
 
-**Meal Mate v10** - Making meal planning deliciously simple! 🍽️✨
+**Meal Mate v10** - Making meal planning deliciously simple!
