@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meal Planner - Meal Mate</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/universal-buttons.css">
+    <!-- Enhanced UI Styles -->
+    <link rel="stylesheet" href="css/enhanced_buttons.css">
+    <link rel="stylesheet" href="css/meal_planner_improvements.css">
+    <link rel="stylesheet" href="css/meal_plan_modal.css">
+    <!-- Dark Mode Styles -->
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo" onclick="navigateToHome()">
+                <img src="chef-logo.png" alt="Meal Mate Logo" />
+                <h1>Meal Mate</h1>
+            </div>
+            <div class="nav-search">
+                <input type="text" id="global-search" placeholder="Search recipes..." class="nav-search-input">
+                <button type="button" class="nav-search-btn" onclick="performGlobalSearch()">🔍</button>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="dashboard.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="cuisines.html" class="nav-link">Cuisines</a></li>
+                <li class="nav-item"><a href="meal-planner.html" class="nav-link active">Meal Planner</a></li>
+                <li class="nav-item"><a href="favorites.html" class="nav-link">Favorites</a></li>
+                <li class="nav-item"><a href="account.html" class="nav-link">Account</a></li>
+                <li class="nav-item"><button id="auth-btn" class="auth-btn">Sign In</button></li>
+                <li class="nav-item"><button class="theme-toggle" title="Switch to Dark Mode">🌙</button></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <header class="page-header">
+                <h1>Meal Planner</h1>
+                <p>Plan your weekly meals and generate shopping lists</p>
+                <button id="generate-shopping-list" class="primary-btn">Generate Shopping List</button>
+            </header>
+
+            <div class="planner-controls">
+                <div class="week-navigation">
+                    <button id="prev-week">&lt; Previous Week</button>
+                    <h2 id="current-week">Week of...</h2>
+                    <button id="next-week">Next Week &gt;</button>
+                </div>
+                <div class="meal-type-selector">
+                    <label for="meal-type-filter">Show:</label>
+                    <select id="meal-type-filter">
+                        <option value="all">All Meals</option>
+                        <option value="breakfast">🌅 Breakfast</option>
+                        <option value="lunch">🌞 Lunch</option>
+                        <option value="dinner">🌙 Dinner</option>
+                    </select>
+                </div>
+                <button id="clear-week" class="secondary-btn">Clear This Week</button>
+            </div>
+
+            <div class="meal-planner-grid">
+                <div class="recipe-sidebar">
+                    <!-- Tabs for different recipe sources -->
+                    <div class="sidebar-tabs">
+                        <button class="tab-btn active" data-tab="favorites">❤️ Favorites</button>
+                        <button class="tab-btn" data-tab="recommended">⭐ Popular</button>
+                    </div>
+                    
+                    <!-- Favorites Section -->
+                    <div class="tab-content active" id="favorites-tab">
+                        <h3>Your Favorite Recipes</h3>
+                        <div class="sidebar-search">
+                            <input type="text" id="favorites-search" placeholder="Search favorites...">
+                        </div>
+                        <div class="recipe-list" id="favorites-recipes">
+                            <!-- Dynamically populated -->
+                        </div>
+                    </div>
+                    
+                    <!-- Recommended Section -->
+                    <div class="tab-content" id="recommended-tab">
+                        <h3>Popular Recipes</h3>
+                        <div class="sidebar-search">
+                            <input type="text" id="sidebar-search" placeholder="Search recipes...">
+                        </div>
+                        <div class="recipe-list" id="sidebar-recipes">
+                            <!-- Dynamically populated -->
+                        </div>
+                    </div>
+                    
+                    <!-- Meal Planning Tips -->
+                    <div class="planning-tips">
+                        <h4>💡 Quick Tips</h4>
+                        <ul>
+                            <li>Drag recipes to any day</li>
+                            <li>Choose meal type when dropping</li>
+                            <li>Use filters to view specific meals</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="calendar-grid">
+                    <div class="calendar-header">
+                        <div class="day-header">Sunday</div>
+                        <div class="day-header">Monday</div>
+                        <div class="day-header">Tuesday</div>
+                        <div class="day-header">Wednesday</div>
+                        <div class="day-header">Thursday</div>
+                        <div class="day-header">Friday</div>
+                        <div class="day-header">Saturday</div>
+                    </div>
+                    <div class="calendar-body" id="calendar-body">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <!-- Meal Type Selection Modal -->
+                <div id="meal-type-modal" class="modal hidden">
+                    <div class="modal-content meal-type-modal">
+                        <span class="close">&times;</span>
+                        <h3>Choose Meal Type</h3>
+                        <p>What type of meal is this recipe for?</p>
+                        <div class="meal-type-options">
+                            <button class="meal-type-btn" data-meal-type="breakfast">
+                                <span class="meal-icon">🌅</span>
+                                <span class="meal-label">Breakfast</span>
+                                <span class="meal-time">6AM - 10AM</span>
+                            </button>
+                            <button class="meal-type-btn" data-meal-type="lunch">
+                                <span class="meal-icon">🌞</span>
+                                <span class="meal-label">Lunch</span>
+                                <span class="meal-time">12PM - 2PM</span>
+                            </button>
+                            <button class="meal-type-btn" data-meal-type="dinner">
+                                <span class="meal-icon">🌙</span>
+                                <span class="meal-label">Dinner</span>
+                                <span class="meal-time">6PM - 9PM</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shopping List Modal -->
+        <div id="shopping-list-modal" class="modal hidden">
+            <div class="modal-content shopping-list-modal">
+                <span class="close">&times;</span>
+                <h2>🛒 Shopping List</h2>
+                <div id="shopping-list-content">
+                    <!-- Generated shopping list -->
+                </div>
+                <div class="modal-actions">
+                    <button id="print-list" class="primary-btn">🖨️ Print List</button>
+                    <button id="export-list" class="secondary-btn">📄 Export as Text</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+
+    <script src="js/config.js"></script>
+    <script src="js/simple-auth.js"></script>
+    <script src="js/meal-planner.js"></script>
+    <script src="js/meal_plan_modal.js"></script>
+    <script src="js/theme-switcher.js"></script>
+</body>
+</html>

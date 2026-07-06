@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favorites - Meal Mate</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/universal-buttons.css">
+    <!-- Enhanced UI Styles -->
+    <link rel="stylesheet" href="css/enhanced_buttons.css">
+    <link rel="stylesheet" href="css/meal_planner_improvements.css">
+    <link rel="stylesheet" href="css/meal_plan_modal.css">
+    <!-- Dark Mode Styles -->
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo" onclick="navigateToHome()">
+                <img src="chef-logo.png" alt="Meal Mate Logo" />
+                <h1>Meal Mate</h1>
+            </div>
+            <div class="nav-search">
+                <input type="text" id="global-search" placeholder="Search recipes..." class="nav-search-input">
+                <button type="button" class="nav-search-btn" onclick="performGlobalSearch()">🔍</button>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="dashboard.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="cuisines.html" class="nav-link">Cuisines</a></li>
+                <li class="nav-item"><a href="meal-planner.html" class="nav-link">Meal Planner</a></li>
+                <li class="nav-item"><a href="favorites.html" class="nav-link active">Favorites</a></li>
+                <li class="nav-item"><a href="account.html" class="nav-link">Account</a></li>
+                <li class="nav-item"><button id="auth-btn" class="auth-btn">Sign In</button></li>
+                <li class="nav-item"><button class="theme-toggle" title="Switch to Dark Mode">🌙</button></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <header class="page-header">
+                <h1>Your Favorite Recipes</h1>
+                <p>All the recipes you've saved for later</p>
+            </header>
+
+            <div class="favorites-filters">
+                <div class="filter-group">
+                    <label for="favorites-cuisine">Cuisine:</label>
+                    <select id="favorites-cuisine">
+                        <option value="">All Cuisines</option>
+                        <option value="italian">Italian</option>
+                        <option value="chinese">Chinese</option>
+                        <option value="mexican">Mexican</option>
+                        <option value="indian">Indian</option>
+                        <option value="french">French</option>
+                        <option value="japanese">Japanese</option>
+                        <option value="thai">Thai</option>
+                        <option value="greek">Greek</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="favorites-sort">Sort by:</label>
+                    <select id="favorites-sort">
+                        <option value="date_added">Date Added</option>
+                        <option value="name">Name</option>
+                        <option value="cuisine">Cuisine</option>
+                        <option value="cook_time">Cook Time</option>
+                    </select>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="favorites-search" placeholder="Search your favorites...">
+                </div>
+            </div>
+
+            <div class="favorites-stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="total-favorites">0</span>
+                    <span class="stat-label">Favorite Recipes</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="cuisines-count">0</span>
+                    <span class="stat-label">Different Cuisines</span>
+                </div>
+            </div>
+
+            <div class="recipe-grid" id="favorites-grid">
+                <!-- Dynamically populated -->
+            </div>
+
+            <div class="empty-state" id="empty-favorites" style="display: none;">
+                <h3>No Favorite Recipes Yet</h3>
+                <p>Start exploring recipes and save your favorites!</p>
+                <a href="cuisines.html" class="primary-btn">Browse Recipes</a>
+            </div>
+        </div>
+    </main>
+
+
+
+    <script src="js/config.js"></script>
+    <script src="js/simple-auth.js"></script>
+    <script src="js/favorites.js"></script>
+    <script src="js/meal_plan_modal.js"></script>
+    <script src="js/theme-switcher.js"></script>
+</body>
+</html>

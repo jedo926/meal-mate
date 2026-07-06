@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuisines - Meal Mate</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/universal-buttons.css">
+    <!-- Enhanced UI Styles -->
+    <link rel="stylesheet" href="css/enhanced_buttons.css">
+    <link rel="stylesheet" href="css/meal_planner_improvements.css">
+    <link rel="stylesheet" href="css/meal_plan_modal.css">
+    <link rel="stylesheet" href="css/flashy-pagination.css">
+    <!-- Dark Mode Styles -->
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo" onclick="navigateToHome()">
+                <img src="chef-logo.png" alt="Meal Mate Logo" />
+                <h1>Meal Mate</h1>
+            </div>
+            <div class="nav-search">
+                <input type="text" id="global-search" placeholder="Search recipes..." class="nav-search-input">
+                <button type="button" class="nav-search-btn" onclick="performGlobalSearch()">🔍</button>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="dashboard.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="cuisines.html" class="nav-link active">Cuisines</a></li>
+                <li class="nav-item"><a href="meal-planner.html" class="nav-link">Meal Planner</a></li>
+                <li class="nav-item"><a href="favorites.html" class="nav-link">Favorites</a></li>
+                <li class="nav-item"><a href="account.html" class="nav-link">Account</a></li>
+                <li class="nav-item"><button id="auth-btn" class="auth-btn">Sign In</button></li>
+                <li class="nav-item"><button class="theme-toggle" title="Switch to Dark Mode">🌙</button></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <header class="page-header">
+                <h1>Explore Cuisines</h1>
+                <p>Discover recipes from around the world</p>
+            </header>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="cuisine-filter">Cuisine Type:</label>
+                    <select id="cuisine-filter">
+                        <option value="">All Cuisines</option>
+                        <option value="italian">Italian</option>
+                        <option value="chinese">Chinese</option>
+                        <option value="mexican">Mexican</option>
+                        <option value="indian">Indian</option>
+                        <option value="french">French</option>
+                        <option value="japanese">Japanese</option>
+                        <option value="thai">Thai</option>
+                        <option value="greek">Greek</option>
+                        <option value="american">American</option>
+                        <option value="mediterranean">Mediterranean</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="dietary-filter">Dietary:</label>
+                    <select id="dietary-filter">
+                        <option value="">All Diets</option>
+                        <option value="vegetarian">Vegetarian</option>
+                        <option value="vegan">Vegan</option>
+                        <option value="gluten-free">Gluten-Free</option>
+                        <option value="keto">Keto</option>
+                        <option value="paleo">Paleo</option>
+                        <option value="low-carb">Low-Carb</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="difficulty-filter">Difficulty:</label>
+                    <select id="difficulty-filter">
+                        <option value="">All Levels</option>
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="time-filter">Cooking Time:</label>
+                    <select id="time-filter">
+                        <option value="">Any Time</option>
+                        <option value="15">Under 15 min</option>
+                        <option value="30">Under 30 min</option>
+                        <option value="60">Under 1 hour</option>
+                        <option value="120">Under 2 hours</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="sort-filter">Sort by:</label>
+                    <select id="sort-filter">
+                        <option value="popularity">Popularity</option>
+                        <option value="rating">Rating</option>
+                        <option value="time">Cooking Time</option>
+                        <option value="name">Name</option>
+                    </select>
+                </div>
+
+                <button id="clear-filters" class="clear-btn">Clear Filters</button>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" id="recipe-search" placeholder="Search recipes...">
+                <button id="search-btn">Search</button>
+            </div>
+
+            <div class="results-info">
+                <span id="results-count">Loading recipes...</span>
+            </div>
+
+            <div class="recipe-grid" id="cuisine-recipes">
+                <!-- Dynamically populated -->
+            </div>
+
+            <div class="pagination" id="pagination">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Meal Plan Modal -->
+    <div id="meal-plan-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" onclick="closeMealPlanModal()">&times;</span>
+            <h3>Add to Meal Plan</h3>
+            <form id="meal-plan-form">
+                <div class="form-section">
+                    <h4>📅 When would you like to cook this?</h4>
+                    <div class="quick-date-selector">
+                        <button type="button" class="quick-date-btn" data-days="0">Today</button>
+                        <button type="button" class="quick-date-btn" data-days="1">Tomorrow</button>
+                        <button type="button" class="quick-date-btn" data-days="2">In 2 Days</button>
+                        <button type="button" class="quick-date-btn" data-days="7">Next Week</button>
+                        <button type="button" class="quick-date-btn custom-date-btn">Choose Date</button>
+                    </div>
+                    <div class="custom-date-input" id="custom-date-input" style="display: none;">
+                        <label for="meal-date">Custom Date:</label>
+                        <input type="date" id="meal-date" name="meal_date" required>
+                    </div>
+                    <div class="selected-date-display" id="selected-date-display">
+                        <span class="date-preview">Tomorrow - <span id="date-text"></span></span>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h4>🍽️ Which meal?</h4>
+                    <div class="meal-type-selector">
+                        <div class="meal-option" data-meal="breakfast">
+                            <span class="meal-icon">🍳</span>
+                            <span class="meal-name">Breakfast</span>
+                            <span class="meal-time">7:00 - 10:00 AM</span>
+                        </div>
+                        <div class="meal-option" data-meal="lunch">
+                            <span class="meal-icon">🥙</span>
+                            <span class="meal-name">Lunch</span>
+                            <span class="meal-time">12:00 - 2:00 PM</span>
+                        </div>
+                        <div class="meal-option" data-meal="dinner">
+                            <span class="meal-icon">🍽️</span>
+                            <span class="meal-name">Dinner</span>
+                            <span class="meal-time">6:00 - 9:00 PM</span>
+                        </div>
+                    </div>
+                    <input type="hidden" id="meal-type" name="meal_type" required>
+                </div>
+                
+                <div class="form-section">
+                    <h4>👥 How many servings?</h4>
+                    <div class="servings-selector">
+                        <button type="button" class="servings-btn decrease">-</button>
+                        <span class="servings-display" id="servings-display">4</span>
+                        <button type="button" class="servings-btn increase">+</button>
+                        <span class="servings-label">people</span>
+                    </div>
+                    <input type="hidden" id="servings" name="servings" value="4">
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="primary-btn">Add to Meal Plan</button>
+                    <button type="button" class="secondary-btn" onclick="closeMealPlanModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+
+    <script src="js/config.js"></script>
+    <script src="js/simple-auth.js"></script>
+    <script src="js/cuisines.js"></script>
+    <script src="js/meal_plan_modal.js"></script>
+    <script src="js/theme-switcher.js"></script>
+</body>
+</html>

@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Meal Mate</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/universal-buttons.css">
+    <link rel="stylesheet" href="css/login.css">
+    <!-- Dark Mode Styles -->
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="login-page">
+    <div class="theme-toggle-container">
+        <button class="theme-toggle" title="Switch to Dark Mode">🌙</button>
+    </div>
+    <div class="login-container">
+        <div class="login-content">
+            <div class="login-header">
+                <div class="login-logo-container">
+                    <img src="chef-logo.png" alt="Meal Mate Logo" class="login-logo-img" />
+                    <h1 class="login-logo">Meal Mate</h1>
+                </div>
+                <p class="login-tagline">Your Personal Recipe Companion</p>
+            </div>
+
+            <div class="auth-forms-container">
+                <!-- Sign In Form -->
+                <div id="signin-form" class="auth-form active">
+                    <h2>Welcome Back</h2>
+                    <p class="form-description">Sign in to access your personalized recipes and meal plans</p>
+                    
+                    <form id="signin-form-element">
+                        <div class="form-group">
+                            <label for="signin-email">Email</label>
+                            <input type="email" id="signin-email" name="email" required placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="signin-password">Password</label>
+                            <div class="password-field-wrapper">
+                                <input type="password" id="signin-password" name="password" required placeholder="Enter your password">
+                                <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('signin-password')">👁️</button>
+                            </div>
+                        </div>
+                        <button type="submit" class="primary-btn full-width">Sign In</button>
+                    </form>
+                    
+                    <div class="form-links">
+                        <a href="#" id="show-forgot-password">Forgot your password?</a>
+                    </div>
+                    
+                    <div class="form-switch">
+                        <p>Don't have an account? <a href="#" id="show-signup">Sign up</a></p>
+                    </div>
+                </div>
+
+                <!-- Sign Up Form -->
+                <div id="signup-form" class="auth-form">
+                    <h2>Join Meal Mate</h2>
+                    <p class="form-description">Create your account to start discovering amazing recipes</p>
+                    
+                    <form id="signup-form-element">
+                        <div class="form-group">
+                            <label for="signup-email">Email</label>
+                            <input type="email" id="signup-email" name="email" required placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-password">Password</label>
+                            <div class="password-field-wrapper">
+                                <input type="password" id="signup-password" name="password" required placeholder="Create a password (min 6 characters)">
+                                <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('signup-password')">👁️</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-confirm-password">Confirm Password</label>
+                            <div class="password-field-wrapper">
+                                <input type="password" id="signup-confirm-password" name="confirm_password" required placeholder="Confirm your password">
+                                <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('signup-confirm-password')">👁️</button>
+                            </div>
+                        </div>
+                        <button type="submit" class="primary-btn full-width">Create Account</button>
+                    </form>
+                    
+                    <div class="form-switch">
+                        <p>Already have an account? <a href="#" id="show-signin">Sign in</a></p>
+                    </div>
+                </div>
+
+                <!-- Forgot Password Form -->
+                <div id="forgot-password-form" class="auth-form">
+                    <h2>Reset Password</h2>
+                    <p class="form-description">Enter your email to receive a password reset link</p>
+                    
+                    <form id="forgot-password-form-element">
+                        <div class="form-group">
+                            <label for="reset-email">Email</label>
+                            <input type="email" id="reset-email" name="email" required placeholder="Enter your email">
+                        </div>
+                        <button type="submit" class="primary-btn full-width">Send Reset Link</button>
+                    </form>
+                    
+                    <div class="form-switch">
+                        <p>Remember your password? <a href="#" id="back-to-signin">Sign in</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="login-features">
+                <h3>What's waiting for you:</h3>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">🍽️</div>
+                        <div class="feature-text">
+                            <h4>Personalized Recommendations</h4>
+                            <p>Get recipe suggestions based on your preferences and available ingredients</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">📅</div>
+                        <div class="feature-text">
+                            <h4>Smart Meal Planning</h4>
+                            <p>Plan your weekly meals with drag-and-drop simplicity</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🛒</div>
+                        <div class="feature-text">
+                            <h4>Auto Shopping Lists</h4>
+                            <p>Generate shopping lists automatically from your meal plans</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">❤️</div>
+                        <div class="feature-text">
+                            <h4>Save Favorites</h4>
+                            <p>Keep track of your favorite recipes for easy access</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="guest-access">
+                <p>Just browsing? <a href="cuisines.html" class="guest-link">Browse recipes as guest</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script>
+        // Simple login system - no complex loading overlays
+        class SimpleLogin {
+            constructor() {
+                this.init();
+            }
+
+            init() {
+                console.log('SimpleLogin: Initializing...');
+                console.log('SimpleLogin: Supabase client available:', !!supabaseClient);
+                console.log('SimpleLogin: Supabase URL:', supabaseClient?.supabaseUrl);
+                this.bindEvents();
+                this.checkExistingAuth();
+            }
+
+            async checkExistingAuth() {
+                try {
+                    const { data: { user } } = await supabaseClient.auth.getUser();
+                    if (user) {
+                        console.log('SimpleLogin: User already logged in, redirecting...');
+                        this.redirectToDashboard();
+                    }
+                } catch (error) {
+                    console.error('SimpleLogin: Auth check error:', error);
+                }
+            }
+
+            bindEvents() {
+                // Form switching
+                document.getElementById('show-signup')?.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.showForm('signup');
+                });
+
+                document.getElementById('show-signin')?.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.showForm('signin');
+                });
+
+                document.getElementById('show-forgot-password')?.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.showForm('forgot-password');
+                });
+
+                document.getElementById('back-to-signin')?.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.showForm('signin');
+                });
+
+                // Form submissions
+                const signinForm = document.getElementById('signin-form-element');
+                const signupForm = document.getElementById('signup-form-element');
+                const forgotForm = document.getElementById('forgot-password-form-element');
+                
+                console.log('SimpleLogin: Found forms:', { 
+                    signin: !!signinForm, 
+                    signup: !!signupForm, 
+                    forgot: !!forgotForm 
+                });
+                
+                if (signinForm) {
+                    signinForm.addEventListener('submit', this.handleSignIn.bind(this));
+                    console.log('SimpleLogin: Signin form event listener added');
+                }
+                
+                if (signupForm) {
+                    signupForm.addEventListener('submit', this.handleSignUp.bind(this));
+                    console.log('SimpleLogin: Signup form event listener added');
+                }
+                
+                if (forgotForm) {
+                    forgotForm.addEventListener('submit', this.handleForgotPassword.bind(this));
+                    console.log('SimpleLogin: Forgot password form event listener added');
+                }
+            }
+
+            showForm(formType) {
+                // Hide all forms
+                document.querySelectorAll('.auth-form').forEach(form => {
+                    form.classList.remove('active');
+                });
+
+                // Show selected form
+                const targetForm = document.getElementById(`${formType}-form`);
+                if (targetForm) {
+                    targetForm.classList.add('active');
+                }
+            }
+
+            async handleSignIn(e) {
+                e.preventDefault();
+                console.log('SimpleLogin: Sign in started');
+                
+                const email = document.getElementById('signin-email').value.trim();
+                const password = document.getElementById('signin-password').value;
+
+                if (!email || !password) {
+                    this.showMessage('signin', 'Please fill in all fields', 'error');
+                    return;
+                }
+
+                try {
+                    this.showSimpleLoading('Signing you in...');
+                    
+                    const { data, error } = await supabaseClient.auth.signInWithPassword({
+                        email,
+                        password
+                    });
+
+                    if (error) throw error;
+
+                    this.showMessage('signin', 'Welcome back! Redirecting...', 'success');
+                    console.log('SimpleLogin: Sign in successful, redirecting...');
+                    
+                    setTimeout(() => {
+                        this.redirectToDashboard();
+                    }, 1000);
+
+                } catch (error) {
+                    console.error('SimpleLogin: Sign in error:', error);
+                    this.hideLoading();
+                    
+                    let errorMessage = 'Sign in failed. Please try again.';
+                    if (error.message.includes('Invalid login credentials')) {
+                        errorMessage = 'Invalid email or password. Please check your credentials.';
+                    }
+                    
+                    this.showMessage('signin', errorMessage, 'error');
+                }
+            }
+
+            async handleSignUp(e) {
+                console.log('SimpleLogin: handleSignUp called - form submitted!');
+                e.preventDefault();
+                e.stopPropagation();
+                
+                // Prevent multiple submissions
+                if (this.isSignupInProgress) {
+                    console.log('SimpleLogin: Signup already in progress, ignoring duplicate submission');
+                    return;
+                }
+                this.isSignupInProgress = true;
+                
+                console.log('SimpleLogin: Prevented default form submission');
+                
+                const email = document.getElementById('signup-email').value.trim();
+                const password = document.getElementById('signup-password').value;
+                const confirmPassword = document.getElementById('signup-confirm-password').value;
+
+                console.log('SimpleLogin: Form values:', { 
+                    email: email,
+                    passwordLength: password.length,
+                    passwordsMatch: password === confirmPassword
+                });
+
+                if (!email || !password || !confirmPassword) {
+                    console.log('SimpleLogin: Missing required fields');
+                    this.showMessage('signup', 'Please fill in all fields', 'error');
+                    this.isSignupInProgress = false;
+                    return;
+                }
+
+                if (password !== confirmPassword) {
+                    console.log('SimpleLogin: Passwords do not match');
+                    this.showMessage('signup', 'Passwords do not match', 'error');
+                    this.isSignupInProgress = false;
+                    return;
+                }
+
+                if (password.length < 6) {
+                    console.log('SimpleLogin: Password too short');
+                    this.showMessage('signup', 'Password must be at least 6 characters long', 'error');
+                    this.isSignupInProgress = false;
+                    return;
+                }
+
+                console.log('SimpleLogin: All validations passed, proceeding with signup...');
+
+                try {
+                    this.showSimpleLoading('Creating your account...');
+                    
+                    console.log('SimpleLogin: Attempting signup with email:', email);
+                    
+                    // Try to sign up with email confirmation disabled for testing
+                    const { data, error } = await supabaseClient.auth.signUp({
+                        email,
+                        password,
+                        options: {
+                            // This might bypass email confirmation if configured in Supabase
+                            data: {
+                                email_confirm: false
+                            }
+                        }
+                    });
+                    
+                    console.log('SimpleLogin: Full signup response data:', JSON.stringify(data, null, 2));
+                    console.log('SimpleLogin: Full signup response error:', JSON.stringify(error, null, 2));
+
+                    if (error) throw error;
+
+                    this.hideLoading();
+
+                    if (data.user) {
+                        console.log('SimpleLogin: User created successfully with ID:', data.user.id);
+                        console.log('SimpleLogin: User email confirmed at:', data.user.email_confirmed_at);
+                        console.log('SimpleLogin: User confirmation sent at:', data.user.confirmation_sent_at);
+                        console.log('SimpleLogin: Full user object:', JSON.stringify(data.user, null, 2));
+                        console.log('SimpleLogin: Session object:', JSON.stringify(data.session, null, 2));
+                        
+                        if (!data.user.email_confirmed_at) {
+                            console.log('SimpleLogin: Email confirmation required - showing success message');
+                            this.showMessage('signup', 'Account created! Please check your email (including spam folder) and click the confirmation link to complete your registration.', 'success');
+                            setTimeout(() => {
+                                this.showForm('signin');
+                            }, 5000); // Give more time to read the message
+                        } else {
+                            console.log('SimpleLogin: Email already confirmed - redirecting');
+                            this.showMessage('signup', 'Account created and confirmed! Redirecting...', 'success');
+                            setTimeout(() => {
+                                this.redirectToDashboard();
+                            }, 1000);
+                        }
+                    } else {
+                        console.error('SimpleLogin: No user returned from signup - this is unexpected');
+                        console.log('SimpleLogin: Full response data was:', JSON.stringify(data, null, 2));
+                        this.showMessage('signup', 'Account creation failed. Please try again.', 'error');
+                    }
+
+                } catch (error) {
+                    console.error('SimpleLogin: Sign up error:', error);
+                    this.hideLoading();
+                    
+                    let errorMessage = 'Account creation failed. Please try again.';
+                    if (error.message.includes('User already registered')) {
+                        errorMessage = 'An account with this email already exists. Try signing in instead.';
+                    }
+                    
+                    this.showMessage('signup', errorMessage, 'error');
+                } finally {
+                    // Always reset the flag
+                    this.isSignupInProgress = false;
+                }
+            }
+
+            async handleForgotPassword(e) {
+                e.preventDefault();
+                console.log('SimpleLogin: Password reset started');
+                
+                const email = document.getElementById('reset-email').value.trim();
+
+                if (!email) {
+                    this.showMessage('forgot-password', 'Please enter your email address', 'error');
+                    return;
+                }
+
+                try {
+                    this.showSimpleLoading('Sending reset email...');
+                    
+                    const { error } = await supabaseClient.auth.resetPasswordForEmail(email);
+
+                    if (error) throw error;
+
+                    this.hideLoading();
+                    this.showMessage('forgot-password', 'Password reset link sent! Check your email.', 'success');
+                    
+                    setTimeout(() => {
+                        this.showForm('signin');
+                    }, 3000);
+
+                } catch (error) {
+                    console.error('SimpleLogin: Password reset error:', error);
+                    this.hideLoading();
+                    this.showMessage('forgot-password', 'Failed to send reset email. Please try again.', 'error');
+                }
+            }
+
+            showSimpleLoading(message) {
+                this.hideLoading(); // Remove any existing loading
+                
+                const overlay = document.createElement('div');
+                overlay.id = 'simple-loading-overlay';
+                overlay.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0, 0, 0, 0.8);
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+                    align-items: center;
+                    z-index: 10000;
+                    color: white;
+                    font-family: Arial, sans-serif;
+                `;
+                
+                overlay.innerHTML = `
+                    <div style="
+                        border: 4px solid #f3f3f3;
+                        border-top: 4px solid #3498db;
+                        border-radius: 50%;
+                        width: 40px;
+                        height: 40px;
+                        animation: spin 1s linear infinite;
+                        margin-bottom: 20px;
+                    "></div>
+                    <p style="margin: 0; font-size: 16px;">${message}</p>
+                `;
+                
+                if (!document.querySelector('#simple-loading-styles')) {
+                    const style = document.createElement('style');
+                    style.id = 'simple-loading-styles';
+                    style.textContent = `
+                        @keyframes spin {
+                            0% { transform: rotate(0deg); }
+                            100% { transform: rotate(360deg); }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                }
+                
+                document.body.appendChild(overlay);
+                
+                // Auto-hide after 10 seconds as failsafe
+                setTimeout(() => {
+                    this.hideLoading();
+                }, 10000);
+            }
+
+            hideLoading() {
+                const overlays = document.querySelectorAll('#simple-loading-overlay, #loading-overlay, .loading-overlay');
+                overlays.forEach(overlay => overlay.remove());
+            }
+
+            showMessage(formType, message, type) {
+                const form = document.getElementById(`${formType}-form`);
+                if (!form) return;
+
+                // Remove existing messages
+                const existingMessage = form.querySelector('.form-message');
+                if (existingMessage) {
+                    existingMessage.remove();
+                }
+
+                // Create new message
+                const messageEl = document.createElement('div');
+                messageEl.className = `form-message form-${type}`;
+                messageEl.textContent = message;
+                messageEl.style.cssText = `
+                    padding: 10px;
+                    margin: 10px 0;
+                    border-radius: 4px;
+                    text-align: center;
+                    font-weight: 500;
+                    ${type === 'error' ? 'background: #fee; color: #c33; border: 1px solid #fcc;' : 
+                      type === 'success' ? 'background: #efe; color: #363; border: 1px solid #cfc;' : 
+                      'background: #eef; color: #333; border: 1px solid #ccf;'}
+                `;
+
+                // Insert at the top of the form
+                const formElement = form.querySelector('form');
+                if (formElement) {
+                    formElement.insertBefore(messageEl, formElement.firstChild);
+                }
+
+                // Auto-remove messages after 5 seconds
+                setTimeout(() => {
+                    if (messageEl.parentNode) {
+                        messageEl.remove();
+                    }
+                }, 5000);
+            }
+
+
+            redirectToDashboard() {
+                console.log('SimpleLogin: Redirecting to dashboard...');
+                this.showSimpleLoading('Redirecting to dashboard...');
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 500);
+            }
+        }
+
+        // Password visibility toggle function
+        window.togglePasswordVisibility = (inputId) => {
+            const input = document.getElementById(inputId);
+            const button = input.nextElementSibling;
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                button.textContent = '🙈';
+            } else {
+                input.type = 'password';
+                button.textContent = '👁️';
+            }
+        };
+
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('SimpleLogin: DOM ready, initializing...');
+            window.simpleLogin = new SimpleLogin();
+        });
+    </script>
+    <script src="js/theme-switcher.js"></script>
+</body>
+</html>

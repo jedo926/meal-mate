@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meal Mate - Your Personal Recipe Companion</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/universal-buttons.css">
+    <!-- Enhanced UI Styles -->
+    <link rel="stylesheet" href="css/enhanced_buttons.css">
+    <link rel="stylesheet" href="css/meal_planner_improvements.css">
+    <link rel="stylesheet" href="css/meal_plan_modal.css">
+    <!-- Dark Mode Styles -->
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo" onclick="navigateToHome()">
+                <img src="chef-logo.png" alt="Meal Mate Logo" />
+                <h1>Meal Mate</h1>
+            </div>
+            <div class="nav-search">
+                <input type="text" id="global-search" placeholder="Search recipes..." class="nav-search-input">
+                <button type="button" class="nav-search-btn" onclick="performGlobalSearch()">🔍</button>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="dashboard.html" class="nav-link active">Home</a></li>
+                <li class="nav-item"><a href="cuisines.html" class="nav-link">Cuisines</a></li>
+                <li class="nav-item"><a href="meal-planner.html" class="nav-link">Meal Planner</a></li>
+                <li class="nav-item"><a href="favorites.html" class="nav-link">Favorites</a></li>
+                <li class="nav-item"><a href="account.html" class="nav-link">Account</a></li>
+                <li class="nav-item"><button id="auth-btn" class="auth-btn">Sign In</button></li>
+                <li class="nav-item"><button class="theme-toggle" title="Switch to Dark Mode">🌙</button></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div id="auth-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div id="auth-forms">
+                    <div id="login-form" class="auth-form">
+                        <h2>Welcome Back</h2>
+                        <form id="login">
+                            <input type="email" id="login-email" placeholder="Email" required>
+                            <div class="password-field-wrapper">
+                                <input type="password" id="login-password" placeholder="Password" required>
+                                <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('login-password')">👁️</button>
+                            </div>
+                            <button type="submit">Sign In</button>
+                        </form>
+                        <p>Don't have an account? <a href="#" id="show-signup">Sign up</a></p>
+                        <p><a href="#" id="show-reset">Forgot password?</a></p>
+                    </div>
+                    <div id="signup-form" class="auth-form hidden">
+                        <h2>Join Meal Mate</h2>
+                        <form id="signup">
+                            <input type="text" id="signup-username" placeholder="Username" required>
+                            <input type="email" id="signup-email" placeholder="Email" required>
+                            <div class="password-field-wrapper">
+                                <input type="password" id="signup-password" placeholder="Password" required>
+                                <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('signup-password')">👁️</button>
+                            </div>
+                            <button type="submit">Sign Up</button>
+                        </form>
+                        <p>Already have an account? <a href="#" id="show-login">Sign in</a></p>
+                    </div>
+                    <div id="reset-form" class="auth-form hidden">
+                        <h2>Reset Password</h2>
+                        <form id="reset">
+                            <input type="email" id="reset-email" placeholder="Email" required>
+                            <button type="submit">Send Reset Link</button>
+                        </form>
+                        <p><a href="#" id="back-to-login">Back to sign in</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="questionnaire-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="questionnaire-content">
+                    <h2>Let's Personalize Your Experience</h2>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <span class="progress-text" id="progress-text">Step 1 of 6</span>
+                    
+                    <form id="questionnaire-form">
+                        <!-- Step 1: Cuisines -->
+                        <div class="question-step active" id="step-1">
+                            <h3>What cuisines do you enjoy?</h3>
+                            <p>Select all that apply</p>
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" name="cuisines" value="italian"> Italian</label>
+                                <label><input type="checkbox" name="cuisines" value="chinese"> Chinese</label>
+                                <label><input type="checkbox" name="cuisines" value="mexican"> Mexican</label>
+                                <label><input type="checkbox" name="cuisines" value="indian"> Indian</label>
+                                <label><input type="checkbox" name="cuisines" value="french"> French</label>
+                                <label><input type="checkbox" name="cuisines" value="japanese"> Japanese</label>
+                                <label><input type="checkbox" name="cuisines" value="thai"> Thai</label>
+                                <label><input type="checkbox" name="cuisines" value="greek"> Greek</label>
+                                <label><input type="checkbox" name="cuisines" value="american"> American</label>
+                                <label><input type="checkbox" name="cuisines" value="mediterranean"> Mediterranean</label>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Dietary Preferences -->
+                        <div class="question-step" id="step-2">
+                            <h3>Any dietary preferences or restrictions?</h3>
+                            <p>This helps us filter recipes for you</p>
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" name="dietary" value="vegetarian"> Vegetarian</label>
+                                <label><input type="checkbox" name="dietary" value="vegan"> Vegan</label>
+                                <label><input type="checkbox" name="dietary" value="gluten-free"> Gluten-Free</label>
+                                <label><input type="checkbox" name="dietary" value="keto"> Keto</label>
+                                <label><input type="checkbox" name="dietary" value="paleo"> Paleo</label>
+                                <label><input type="checkbox" name="dietary" value="low-carb"> Low-Carb</label>
+                                <label><input type="checkbox" name="dietary" value="dairy-free"> Dairy-Free</label>
+                                <label><input type="checkbox" name="dietary" value="nut-free"> Nut-Free</label>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Cooking Experience -->
+                        <div class="question-step" id="step-3">
+                            <h3>What's your cooking experience level?</h3>
+                            <div class="radio-options">
+                                <label>
+                                    <input type="radio" name="experience" value="beginner">
+                                    <div class="option-content">
+                                        <strong>Beginner</strong> - Simple recipes with basic techniques
+                                    </div>
+                                </label>
+                                <label>
+                                    <input type="radio" name="experience" value="intermediate">
+                                    <div class="option-content">
+                                        <strong>Intermediate</strong> - Comfortable with most cooking methods
+                                    </div>
+                                </label>
+                                <label>
+                                    <input type="radio" name="experience" value="advanced">
+                                    <div class="option-content">
+                                        <strong>Advanced</strong> - Experienced with complex techniques
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Cooking Time -->
+                        <div class="question-step" id="step-4">
+                            <h3>How much time do you usually have for cooking?</h3>
+                            <div class="radio-options">
+                                <label>
+                                    <input type="radio" name="cooking_time" value="15">
+                                    <div class="option-content">
+                                        <strong>Quick & Easy</strong> - 15 minutes or less
+                                    </div>
+                                </label>
+                                <label>
+                                    <input type="radio" name="cooking_time" value="30">
+                                    <div class="option-content">
+                                        <strong>Moderate</strong> - 30 minutes or less
+                                    </div>
+                                </label>
+                                <label>
+                                    <input type="radio" name="cooking_time" value="60">
+                                    <div class="option-content">
+                                        <strong>Extended</strong> - Up to an hour
+                                    </div>
+                                </label>
+                                <label>
+                                    <input type="radio" name="cooking_time" value="unlimited">
+                                    <div class="option-content">
+                                        <strong>No Time Limit</strong> - I enjoy long cooking sessions
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Step 5: Allergies -->
+                        <div class="question-step" id="step-5">
+                            <h3>Do you have any food allergies?</h3>
+                            <p>Help us keep you safe by avoiding these ingredients</p>
+                            <textarea name="allergies" placeholder="List any allergies separated by commas (e.g., nuts, shellfish, dairy)" rows="3"></textarea>
+                        </div>
+
+                        <!-- Step 6: Available Ingredients -->
+                        <div class="question-step" id="step-6">
+                            <h3>What ingredients do you commonly have available?</h3>
+                            <p>We'll prioritize recipes with these ingredients</p>
+                            <div class="ingredients-input">
+                                <input type="text" id="ingredient-input" placeholder="Type an ingredient and press Enter">
+                                <div class="ingredient-tags" id="ingredient-tags"></div>
+                            </div>
+                            <div class="common-ingredients">
+                                <h4>Common Pantry Items</h4>
+                                <div class="ingredient-suggestions">
+                                    <span class="suggestion" data-ingredient="salt">Salt</span>
+                                    <span class="suggestion" data-ingredient="black pepper">Black Pepper</span>
+                                    <span class="suggestion" data-ingredient="olive oil">Olive Oil</span>
+                                    <span class="suggestion" data-ingredient="garlic">Garlic</span>
+                                    <span class="suggestion" data-ingredient="onion">Onion</span>
+                                    <span class="suggestion" data-ingredient="eggs">Eggs</span>
+                                    <span class="suggestion" data-ingredient="flour">Flour</span>
+                                    <span class="suggestion" data-ingredient="rice">Rice</span>
+                                    <span class="suggestion" data-ingredient="pasta">Pasta</span>
+                                    <span class="suggestion" data-ingredient="cheese">Cheese</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="questionnaire-navigation">
+                            <button type="button" id="prev-step" class="secondary-btn" disabled>Previous</button>
+                            <button type="button" id="next-step" class="primary-btn">Next</button>
+                            <button type="submit" id="submit-questionnaire" class="primary-btn" style="display: none;">Complete Setup</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Discover Your Next Favorite Meal</h1>
+                <p>Personalized recipes based on your preferences, dietary needs, and available ingredients</p>
+            </div>
+        </section>
+
+        <section class="dashboard" id="dashboard">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Recommended for You</h2>
+                    <p>Personalized recipes based on your preferences, available ingredients, and cooking experience</p>
+                </div>
+                <div class="recipe-grid" id="recommended-recipes">
+                    <!-- Dynamically populated -->
+                </div>
+
+                <div class="section-header">
+                    <h2>Popular This Week</h2>
+                    <p>Trending recipes everyone is loving</p>
+                </div>
+                <div class="recipe-grid" id="popular-recipes">
+                    <!-- Dynamically populated -->
+                </div>
+
+                <div class="section-header">
+                    <h2>Recently Viewed</h2>
+                    <p>Your recently explored recipes</p>
+                </div>
+                <div class="recipe-grid" id="recent-recipes">
+                    <!-- Dynamically populated -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+
+    <script src="js/config.js"></script>
+    <script src="js/simple-auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/meal_plan_modal.js"></script>
+    <script src="js/theme-switcher.js"></script>
+</body>
+</html>

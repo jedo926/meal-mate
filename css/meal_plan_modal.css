@@ -1,0 +1,841 @@
+/* Meal Plan Modal Styles */
+
+/* Modal Overlay - Updated to work with our HTML structure */
+#meal-plan-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#meal-plan-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+#meal-plan-modal.hidden {
+    display: none;
+}
+
+/* Modal Container - Updated for our structure */
+#meal-plan-modal .modal-content {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 600px;
+    width: 95%;
+    max-height: 90vh;
+    overflow-y: auto;
+    transform: scale(0.9) translateY(20px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    padding: 0;
+}
+
+#meal-plan-modal.active .modal-content {
+    transform: scale(1) translateY(0);
+}
+
+/* Modal Header */
+#meal-plan-modal h3 {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    margin: 0;
+    padding: 1.5rem 2rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    border-radius: 20px 20px 0 0;
+    position: relative;
+}
+
+/* Close Button */
+#meal-plan-modal .close {
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    line-height: 1;
+}
+
+#meal-plan-modal .close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+/* Form Styles */
+#meal-plan-modal form {
+    padding: 2rem;
+}
+
+/* Form Section Styling */
+#meal-plan-modal .form-section {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    background: #fafbfc;
+}
+
+#meal-plan-modal .form-section h4 {
+    color: #2c3e50;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0 0 1rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#meal-plan-modal .form-group {
+    margin-bottom: 1.5rem;
+}
+
+#meal-plan-modal .form-group:last-child {
+    margin-bottom: 0;
+}
+
+#meal-plan-modal label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+#meal-plan-modal input,
+#meal-plan-modal select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+#meal-plan-modal input:focus,
+#meal-plan-modal select:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+#meal-plan-modal input[type="number"] {
+    max-width: 120px;
+}
+
+/* Button Actions */
+#meal-plan-modal .modal-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e9ecef;
+}
+
+#meal-plan-modal .modal-actions button {
+    min-width: 120px;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#meal-plan-modal .primary-btn {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+}
+
+#meal-plan-modal .primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+}
+
+#meal-plan-modal .secondary-btn {
+    background: #f8f9fa;
+    color: #495057;
+    border: 2px solid #e9ecef;
+}
+
+#meal-plan-modal .secondary-btn:hover {
+    background: #e9ecef;
+    border-color: #6c757d;
+    color: #495057;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    #meal-plan-modal .modal-content {
+        width: 95%;
+        border-radius: 16px;
+        max-height: 95vh;
+    }
+    
+    #meal-plan-modal h3 {
+        padding: 1rem 1.5rem;
+        font-size: 1.25rem;
+        border-radius: 16px 16px 0 0;
+    }
+    
+    #meal-plan-modal .close {
+        top: 1rem;
+        right: 1.5rem;
+        width: 28px;
+        height: 28px;
+        font-size: 1rem;
+    }
+    
+    #meal-plan-modal form {
+        padding: 1.5rem;
+    }
+    
+    #meal-plan-modal .modal-actions {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    #meal-plan-modal .modal-actions button {
+        width: 100%;
+        min-width: auto;
+        padding: 1rem;
+        font-size: 1rem;
+    }
+    
+    /* Mobile optimizations for form sections */
+    .quick-date-selector {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+    }
+    
+    .quick-date-btn {
+        padding: 1rem 0.5rem;
+        font-size: 0.85rem;
+        min-width: auto;
+    }
+    
+    .meal-type-selector {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+    
+    .meal-option {
+        padding: 1rem;
+        min-height: 100px;
+    }
+    
+    .servings-selector {
+        padding: 0.75rem;
+    }
+    
+    .selected-date-display {
+        padding: 0.75rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Modal Header */
+.modal-header {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    padding: 1.5rem 2rem;
+    position: relative;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.modal-header .close-btn {
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.modal-header .close-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+/* Recipe Preview Section */
+.recipe-preview {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid #e9ecef;
+    background: #f8f9fa;
+}
+
+.recipe-preview-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.recipe-preview-image {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.recipe-preview-info h3 {
+    margin: 0 0 0.5rem 0;
+    color: #2c3e50;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.recipe-preview-info p {
+    margin: 0;
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+/* Modal Body */
+.modal-body {
+    padding: 2rem;
+}
+
+/* Form Sections */
+.form-section {
+    margin-bottom: 2rem;
+}
+
+.form-section:last-child {
+    margin-bottom: 0;
+}
+
+.form-section h3 {
+    margin: 0 0 1rem 0;
+    color: #2c3e50;
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Quick Date Selector */
+.quick-date-selector {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.quick-date-btn {
+    background: #f8f9fa;
+    border: 2px solid #e9ecef;
+    color: #495057;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    font-size: 0.9rem;
+    flex: 1;
+    min-width: 80px;
+    text-align: center;
+}
+
+.quick-date-btn:hover {
+    background: #e9ecef;
+    border-color: #3498db;
+    color: #3498db;
+    transform: translateY(-1px);
+}
+
+.quick-date-btn.active {
+    background: #3498db;
+    border-color: #3498db;
+    color: white;
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+/* Selected Date Display */
+.selected-date-display {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1rem;
+    text-align: center;
+}
+
+.date-preview {
+    color: #2c3e50;
+    font-weight: 500;
+}
+
+.custom-date-input {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.custom-date-input label {
+    font-weight: 500;
+    color: #495057;
+    min-width: 80px;
+}
+
+.custom-date-input input[type="date"] {
+    flex: 1;
+    padding: 0.75rem;
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.custom-date-input input[type="date"]:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+/* Meal Type Selector */
+.meal-type-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.meal-option {
+    background: white;
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    padding: 1.25rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 120px;
+}
+
+.meal-option:hover {
+    border-color: #3498db;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(52, 152, 219, 0.15);
+}
+
+.meal-option.selected {
+    border-color: #3498db;
+    background: linear-gradient(135deg, rgba(52, 152, 219, 0.1), rgba(41, 128, 185, 0.05));
+    box-shadow: 0 8px 25px rgba(52, 152, 219, 0.2);
+}
+
+.meal-option .meal-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.meal-option .meal-name {
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 0.25rem;
+    display: block;
+    font-size: 1rem;
+}
+
+.meal-option .meal-time {
+    font-size: 0.8rem;
+    color: #6c757d;
+    display: block;
+}
+
+/* Servings Selector */
+.servings-selector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 10px;
+    padding: 1rem;
+}
+
+.servings-btn {
+    background: white;
+    border: 2px solid #e9ecef;
+    color: #495057;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.servings-btn:hover {
+    background: #e9ecef;
+    border-color: #3498db;
+    color: #3498db;
+}
+
+.servings-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.servings-display {
+    background: white;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    min-width: 60px;
+    text-align: center;
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 1.1rem;
+}
+
+.servings-label {
+    color: #6c757d;
+    font-weight: 500;
+    margin-left: 0.5rem;
+}
+
+/* Notes Section */
+.notes-section textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: 1rem;
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+    resize: vertical;
+    transition: all 0.3s ease;
+}
+
+.notes-section textarea:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.notes-section textarea::placeholder {
+    color: #adb5bd;
+}
+
+/* Modal Footer */
+.modal-footer {
+    padding: 1.5rem 2rem;
+    background: #f8f9fa;
+    border-top: 1px solid #e9ecef;
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+}
+
+.modal-footer .btn {
+    min-width: 120px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .meal-plan-modal {
+        width: 95%;
+        margin: 1rem;
+        border-radius: 16px;
+    }
+    
+    .modal-header,
+    .recipe-preview,
+    .modal-body,
+    .modal-footer {
+        padding: 1rem 1.5rem;
+    }
+    
+    .quick-date-buttons {
+        flex-direction: column;
+    }
+    
+    .quick-date-btn {
+        text-align: center;
+    }
+    
+    .meal-type-selection {
+        grid-template-columns: 1fr;
+    }
+    
+    .custom-date-input {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .custom-date-input label {
+        min-width: auto;
+    }
+    
+    .servings-control {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .servings-control label {
+        min-width: auto;
+    }
+    
+    .modal-footer {
+        flex-direction: column;
+    }
+    
+    .modal-footer .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .meal-plan-modal {
+        width: 98%;
+        margin: 0.5rem;
+        border-radius: 12px;
+    }
+    
+    .modal-header h2 {
+        font-size: 1.25rem;
+    }
+    
+    .recipe-preview-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .recipe-preview-image {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+/* Animation Classes */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.meal-plan-modal-overlay.active .meal-plan-modal {
+    animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Loading States */
+.meal-plan-modal.loading {
+    pointer-events: none;
+}
+
+.meal-plan-modal.loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.meal-plan-modal.loading::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    margin-left: -20px;
+    margin-top: -20px;
+    border: 3px solid #e9ecef;
+    border-top: 3px solid #3498db;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    z-index: 11;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Accessibility */
+.meal-plan-modal:focus {
+    outline: none;
+}
+
+.meal-plan-modal:focus-visible {
+    outline: 3px solid #3498db;
+    outline-offset: 2px;
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    .meal-plan-modal {
+        border: 3px solid #000;
+    }
+    
+    .modal-header {
+        border-bottom: 3px solid #000;
+    }
+    
+    .recipe-preview {
+        border-bottom: 3px solid #000;
+    }
+    
+    .modal-footer {
+        border-top: 3px solid #000;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .meal-plan-modal {
+        background: #1a1a1a;
+        color: #ffffff;
+    }
+    
+    .modal-header {
+        background: linear-gradient(135deg, #2c3e50, #34495e);
+    }
+    
+    .recipe-preview {
+        background: #2d2d2d;
+        border-bottom-color: #404040;
+    }
+    
+    .recipe-preview-info h3 {
+        color: #ffffff;
+    }
+    
+    .recipe-preview-info p {
+        color: #b0b0b0;
+    }
+    
+    .form-section h3 {
+        color: #ffffff;
+    }
+    
+    .quick-date-btn {
+        background: #2d2d2d;
+        border-color: #404040;
+        color: #ffffff;
+    }
+    
+    .quick-date-btn:hover {
+        background: #404040;
+        border-color: #3498db;
+    }
+    
+    .custom-date-input input[type="date"] {
+        background: #2d2d2d;
+        border-color: #404040;
+        color: #ffffff;
+    }
+    
+    .meal-type-option {
+        background: #2d2d2d;
+        border-color: #404040;
+    }
+    
+    .meal-type-option .meal-label {
+        color: #ffffff;
+    }
+    
+    .meal-type-option .meal-time {
+        color: #b0b0b0;
+    }
+    
+    .servings-btn {
+        background: #2d2d2d;
+        border-color: #404040;
+        color: #ffffff;
+    }
+    
+    .servings-display {
+        background: #2d2d2d;
+        border-color: #404040;
+        color: #ffffff;
+    }
+    
+    .notes-section textarea {
+        background: #2d2d2d;
+        border-color: #404040;
+        color: #ffffff;
+    }
+    
+    .modal-footer {
+        background: #2d2d2d;
+        border-top-color: #404040;
+    }
+}

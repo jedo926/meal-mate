@@ -1,0 +1,786 @@
+/* Dark Mode Styles */
+[data-theme="dark"] {
+    --primary-color: #1a1a1a;
+    --secondary-color: #4a9eff;
+    --accent-color: #ff6b6b;
+    --success-color: #51cf66;
+    --warning-color: #ffd43b;
+    --light-gray: #2d2d2d;
+    --medium-gray: #6c6c6c;
+    --dark-gray: #e0e0e0;
+    --white: #1a1a1a;
+    --black: #ffffff;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    --border-radius: 8px;
+    --transition: all 0.3s ease;
+}
+
+/* Dark mode specific overrides */
+[data-theme="dark"] body {
+    background-color: var(--white);
+    color: var(--black);
+}
+
+[data-theme="dark"] .navbar {
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+[data-theme="dark"] .nav-search {
+    background: var(--light-gray);
+}
+
+[data-theme="dark"] .nav-search-input {
+    color: var(--black);
+}
+
+[data-theme="dark"] .nav-search-input::placeholder {
+    color: var(--medium-gray);
+}
+
+[data-theme="dark"] .nav-logo h1 {
+    color: var(--black);
+}
+
+[data-theme="dark"] .nav-link {
+    color: var(--dark-gray);
+}
+
+[data-theme="dark"] .bar {
+    background: var(--dark-gray);
+}
+
+[data-theme="dark"] .page-header {
+    border-bottom-color: var(--light-gray);
+}
+
+[data-theme="dark"] .page-header h1 {
+    color: var(--black);
+}
+
+[data-theme="dark"] .page-header p {
+    color: var(--dark-gray);
+}
+
+[data-theme="dark"] .hero {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+}
+
+[data-theme="dark"] .modal-content {
+    background: var(--white);
+    color: var(--black);
+}
+
+[data-theme="dark"] .auth-form input {
+    background: var(--light-gray);
+    color: var(--black);
+    border-color: var(--medium-gray);
+}
+
+[data-theme="dark"] .auth-form input::placeholder {
+    color: var(--medium-gray);
+}
+
+[data-theme="dark"] .questionnaire-content {
+    background: var(--white);
+    color: var(--black);
+}
+
+[data-theme="dark"] .checkbox-group label {
+    color: var(--black);
+}
+
+[data-theme="dark"] .recipe-card {
+    background: var(--white);
+    color: var(--black);
+    box-shadow: var(--shadow);
+}
+
+[data-theme="dark"] .cuisine-card {
+    background: var(--white);
+    color: var(--black);
+    box-shadow: var(--shadow);
+}
+
+[data-theme="dark"] .meal-plan-day {
+    background: var(--white);
+    color: var(--black);
+    border-color: var(--light-gray);
+}
+
+[data-theme="dark"] .favorites-grid {
+    background: var(--white);
+}
+
+[data-theme="dark"] .account-section {
+    background: var(--white);
+    color: var(--black);
+    border-color: var(--light-gray);
+}
+
+/* Essential text readability for dark mode */
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6 {
+    color: var(--black);
+}
+
+[data-theme="dark"] p {
+    color: var(--dark-gray);
+}
+
+[data-theme="dark"] a {
+    color: var(--secondary-color);
+}
+
+[data-theme="dark"] a:hover {
+    color: #66b3ff;
+}
+
+[data-theme="dark"] label {
+    color: var(--black);
+}
+
+[data-theme="dark"] small {
+    color: var(--medium-gray);
+}
+
+[data-theme="dark"] strong,
+[data-theme="dark"] b {
+    color: var(--black);
+}
+
+[data-theme="dark"] em,
+[data-theme="dark"] i {
+    color: var(--dark-gray);
+}
+
+/* Form elements */
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+    background: var(--light-gray);
+    color: var(--black);
+    border-color: var(--medium-gray);
+}
+
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+    color: var(--medium-gray);
+}
+
+[data-theme="dark"] input:focus,
+[data-theme="dark"] textarea:focus,
+[data-theme="dark"] select:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 2px rgba(74, 158, 255, 0.2);
+}
+
+/* Buttons */
+[data-theme="dark"] .primary-btn {
+    background: var(--secondary-color);
+    color: var(--black);
+    border-color: var(--secondary-color);
+}
+
+[data-theme="dark"] .primary-btn:hover {
+    background: #66b3ff;
+    border-color: #66b3ff;
+}
+
+[data-theme="dark"] .secondary-btn {
+    background: transparent;
+    color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+[data-theme="dark"] .secondary-btn:hover {
+    background: var(--secondary-color);
+    color: var(--black);
+}
+
+[data-theme="dark"] .danger-btn {
+    background: var(--accent-color);
+    color: var(--black);
+    border-color: var(--accent-color);
+}
+
+[data-theme="dark"] .danger-btn:hover {
+    background: #ff8585;
+    border-color: #ff8585;
+}
+
+/* Lists */
+[data-theme="dark"] ul,
+[data-theme="dark"] ol {
+    color: var(--black);
+}
+
+[data-theme="dark"] li {
+    color: var(--black);
+}
+
+[data-theme="dark"] .checkbox-group label,
+[data-theme="dark"] .radio-group label {
+    color: var(--black);
+}
+
+/* Dark mode toggle button styles */
+.theme-toggle {
+    background: transparent;
+    border: 2px solid var(--secondary-color);
+    color: var(--secondary-color);
+    padding: 0.5rem;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    font-size: 1.2rem;
+    margin-left: 1rem;
+}
+
+/* Login page theme toggle positioning */
+.theme-toggle-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+[data-theme="dark"] .login-page {
+    background: var(--white);
+    color: var(--black);
+}
+
+[data-theme="dark"] .login-content {
+    background: var(--light-gray);
+    color: var(--black);
+}
+
+[data-theme="dark"] .auth-form input {
+    background: var(--white);
+    color: var(--black);
+    border-color: var(--medium-gray);
+}
+
+[data-theme="dark"] .auth-form input::placeholder {
+    color: var(--medium-gray);
+}
+
+[data-theme="dark"] .feature-item {
+    background: var(--white);
+    color: var(--black);
+    border-color: var(--light-gray);
+}
+
+.theme-toggle:hover {
+    background: var(--secondary-color);
+    color: var(--white);
+    transform: scale(1.1);
+}
+
+[data-theme="dark"] .theme-toggle {
+    border-color: var(--secondary-color);
+    color: var(--secondary-color);
+}
+
+[data-theme="dark"] .theme-toggle:hover {
+    background: var(--secondary-color);
+    color: var(--white);
+}
+
+[data-theme="dark"] .text-danger {
+    color: var(--accent-color) !important;
+}
+
+/* Meal Planner Specific Dark Mode Fixes */
+[data-theme="dark"] .meal-planner-grid {
+    background: var(--white);
+}
+
+/* Calendar Grid */
+[data-theme="dark"] .calendar-grid {
+    background: var(--white);
+    border-color: var(--light-gray);
+    box-shadow: var(--shadow);
+}
+
+[data-theme="dark"] .calendar-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--black);
+}
+
+[data-theme="dark"] .day-header {
+    color: var(--black);
+    border-right-color: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="dark"] .calendar-body {
+    background: var(--light-gray);
+}
+
+/* Day Cells */
+[data-theme="dark"] .day-cell {
+    background: var(--white);
+    color: var(--black);
+}
+
+[data-theme="dark"] .day-cell:hover {
+    background: rgba(74, 158, 255, 0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .day-cell.drop-zone {
+    background: rgba(74, 158, 255, 0.2);
+    border-color: var(--secondary-color);
+}
+
+[data-theme="dark"] .day-cell.drag-over {
+    background: rgba(74, 158, 255, 0.2);
+    border-color: var(--secondary-color);
+}
+
+[data-theme="dark"] .day-date {
+    color: var(--black);
+}
+
+[data-theme="dark"] .day-date.today {
+    color: var(--accent-color);
+}
+
+[data-theme="dark"] .day-date.today::after {
+    background: var(--accent-color);
+}
+
+/* Meal Sections */
+[data-theme="dark"] .meal-section {
+    background: var(--light-gray);
+    border-color: transparent;
+}
+
+[data-theme="dark"] .meal-section.breakfast {
+    background: rgba(243, 156, 18, 0.15);
+    border-left-color: #f39c12;
+}
+
+[data-theme="dark"] .meal-section.lunch {
+    background: rgba(39, 174, 96, 0.15);
+    border-left-color: #27ae60;
+}
+
+[data-theme="dark"] .meal-section.dinner {
+    background: rgba(142, 68, 173, 0.15);
+    border-left-color: #8e44ad;
+}
+
+[data-theme="dark"] .meal-section.snack {
+    background: rgba(231, 76, 60, 0.15);
+    border-left-color: #e74c3c;
+}
+
+[data-theme="dark"] .meal-type-label {
+    color: var(--black);
+}
+
+[data-theme="dark"] .meal-section.breakfast .meal-type-label {
+    color: #f39c12;
+}
+
+[data-theme="dark"] .meal-section.lunch .meal-type-label {
+    color: #27ae60;
+}
+
+[data-theme="dark"] .meal-section.dinner .meal-type-label {
+    color: #8e44ad;
+}
+
+[data-theme="dark"] .meal-section.snack .meal-type-label {
+    color: #e74c3c;
+}
+
+/* Planned Recipes */
+[data-theme="dark"] .planned-recipe {
+    background: var(--white);
+    color: var(--black);
+    border-color: var(--light-gray);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] .planned-recipe:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    border-color: var(--secondary-color);
+}
+
+[data-theme="dark"] .recipe-title {
+    color: var(--black);
+}
+
+[data-theme="dark"] .recipe-meta-small {
+    color: var(--medium-gray);
+}
+
+[data-theme="dark"] .recipe-servings {
+    background: rgba(74, 158, 255, 0.2);
+    color: var(--secondary-color);
+}
+
+[data-theme="dark"] .remove-recipe {
+    background: rgba(255, 107, 107, 0.2);
+    color: var(--accent-color);
+}
+
+[data-theme="dark"] .remove-recipe:hover {
+    background: var(--accent-color);
+    color: var(--black);
+}
+
+/* Empty Meal Sections */
+[data-theme="dark"] .meal-section:empty::after {
+    color: var(--medium-gray);
+}
+
+/* Recipe Sidebar */
+[data-theme="dark"] .recipe-sidebar {
+    background: var(--white);
+    border-color: var(--light-gray);
+    box-shadow: var(--shadow);
+}
+
+[data-theme="dark"] .sidebar-recipe {
+    background: var(--light-gray);
+    color: var(--black);
+}
+
+[data-theme="dark"] .sidebar-recipe:hover {
+    background: var(--white);
+    border-color: var(--secondary-color);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .sidebar-recipe h4 {
+    color: var(--black);
+}
+
+[data-theme="dark"] .sidebar-recipe .recipe-meta span {
+    background: var(--white);
+    color: var(--black);
+}
+
+[data-theme="dark"] .sidebar-recipe .recipe-rating {
+    color: var(--warning-color);
+}
+
+/* Sidebar Tabs */
+[data-theme="dark"] .sidebar-tabs {
+    background: var(--primary-color);
+}
+
+[data-theme="dark"] .tab-btn {
+    color: var(--black);
+}
+
+[data-theme="dark"] .tab-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="dark"] .tab-btn.active {
+    background: rgba(255, 255, 255, 0.3);
+    border-bottom-color: var(--secondary-color);
+}
+
+/* Tab Content */
+[data-theme="dark"] .tab-content {
+    background: var(--white);
+    color: var(--black);
+}
+
+[data-theme="dark"] .tab-content h3 {
+    color: var(--black);
+}
+
+/* Sidebar Search */
+[data-theme="dark"] .sidebar-search input {
+    background: var(--light-gray);
+    color: var(--black);
+    border-color: var(--medium-gray);
+}
+
+[data-theme="dark"] .sidebar-search input::placeholder {
+    color: var(--medium-gray);
+}
+
+/* Planning Tips */
+[data-theme="dark"] .planning-tips {
+    background: linear-gradient(135deg, rgba(74, 158, 255, 0.1), rgba(81, 207, 102, 0.1));
+    border-color: var(--light-gray);
+}
+
+[data-theme="dark"] .planning-tips h4 {
+    color: var(--black);
+}
+
+[data-theme="dark"] .planning-tips li {
+    color: var(--black);
+}
+
+/* Week Navigation */
+[data-theme="dark"] .week-navigation {
+    background: var(--white);
+    border-color: var(--light-gray);
+    box-shadow: var(--shadow);
+}
+
+[data-theme="dark"] .week-navigation h2 {
+    color: var(--black);
+}
+
+[data-theme="dark"] .current-week {
+    color: var(--black);
+}
+
+/* Planner Controls */
+[data-theme="dark"] .planner-controls {
+    background: var(--white);
+}
+
+[data-theme="dark"] .meal-type-selector label {
+    color: var(--black);
+}
+
+[data-theme="dark"] .meal-type-selector select {
+    background: var(--light-gray);
+    color: var(--black);
+    border-color: var(--medium-gray);
+}
+
+/* Meal Type Modal */
+[data-theme="dark"] .meal-type-modal {
+    background: var(--white);
+    color: var(--black);
+}
+
+[data-theme="dark"] .meal-type-options .meal-type-btn {
+    background: var(--light-gray);
+    color: var(--black);
+    border-color: var(--medium-gray);
+}
+
+[data-theme="dark"] .meal-type-options .meal-type-btn:hover {
+    background: var(--secondary-color);
+    color: var(--black);
+}
+
+[data-theme="dark"] .meal-label {
+    color: var(--black);
+}
+
+[data-theme="dark"] .meal-time {
+    color: var(--medium-gray);
+}
+
+/* Shopping List Modal */
+[data-theme="dark"] .shopping-list-modal {
+    background: var(--white);
+    color: var(--black);
+}
+
+[data-theme="dark"] #shopping-list-content {
+    background: var(--light-gray);
+    color: var(--black);
+}
+
+/* Drag and Drop Visual Feedback */
+[data-theme="dark"] .day-cell.drag-over::after {
+    background: var(--secondary-color);
+    color: var(--black);
+}
+
+[data-theme="dark"] .sidebar-recipe.dragging {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* Recipe List Scrolling */
+[data-theme="dark"] .recipe-list::-webkit-scrollbar-track {
+    background: var(--light-gray);
+}
+
+[data-theme="dark"] .recipe-list::-webkit-scrollbar-thumb {
+    background: var(--medium-gray);
+}
+
+[data-theme="dark"] .recipe-list::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-color);
+}
+
+/* Ingredient Items */
+[data-theme="dark"] .ingredient-item {
+    background: var(--light-gray);
+    color: var(--black);
+    border-color: var(--medium-gray);
+}
+
+[data-theme="dark"] .ingredient-item.allergen-ingredient {
+    background: rgba(231, 76, 60, 0.2);
+    border-color: var(--accent-color);
+    color: var(--black);
+}
+
+[data-theme="dark"] .ingredient-item.available-ingredient {
+    background: rgba(40, 167, 69, 0.2);
+    border-color: var(--success-color);
+    color: var(--black);
+}
+
+[data-theme="dark"] .more-ingredients {
+    background: var(--secondary-color);
+    color: var(--black);
+}
+
+/* Account page ingredient tags */
+[data-theme="dark"] .ingredient-tag {
+    background: var(--secondary-color);
+    color: var(--black);
+    border: 2px solid var(--secondary-color);
+    box-shadow: 0 2px 4px rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .ingredient-tag:hover {
+    box-shadow: 0 4px 8px rgba(255, 255, 255, 0.15);
+}
+
+[data-theme="dark"] .ingredient-tag .remove:hover {
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] .ingredients-list,
+[data-theme="dark"] .allergies-list {
+    background: var(--light-gray);
+    border-color: var(--medium-gray);
+}
+
+/* Password toggle buttons in dark mode */
+[data-theme="dark"] .password-toggle-btn {
+    color: var(--medium-gray);
+}
+
+[data-theme="dark"] .password-toggle-btn:hover {
+    color: var(--secondary-color);
+}
+
+[data-theme="dark"] .password-toggle-btn:focus {
+    color: var(--secondary-color);
+}
+
+/* ===== DARK MODE ENHANCEMENTS FOR FLASHY RECIPE PAGE ===== */
+
+[data-theme="dark"] .recipe-detail {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+}
+
+[data-theme="dark"] .recipe-detail::before {
+    background: radial-gradient(circle, rgba(52, 152, 219, 0.15) 0%, transparent 50%);
+}
+
+[data-theme="dark"] .recipe-detail::after {
+    background: radial-gradient(circle, rgba(231, 76, 60, 0.12) 0%, transparent 50%);
+}
+
+[data-theme="dark"] .recipe-header {
+    background: linear-gradient(145deg, #4a5568 0%, #2d3748 100%);
+}
+
+[data-theme="dark"] .recipe-header .recipe-title {
+    color: var(--white);
+}
+
+[data-theme="dark"] .recipe-header .recipe-description {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+[data-theme="dark"] .meta-item {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="dark"] .meta-item:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="dark"] .recipe-tags .tag {
+    background: linear-gradient(145deg, #4a5568 0%, #2d3748 100%);
+    color: var(--white);
+}
+
+[data-theme="dark"] .recipe-tags .cuisine-tag {
+    background: linear-gradient(145deg, #667eea 0%, #764ba2 100%);
+    color: var(--white);
+}
+
+[data-theme="dark"] .ingredients-section,
+[data-theme="dark"] .instructions-section,
+[data-theme="dark"] .nutrition-info {
+    background: rgba(45, 55, 72, 0.9);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    color: var(--white);
+    overflow: visible;
+}
+
+[data-theme="dark"] .ingredients-section h3,
+[data-theme="dark"] .instructions-section h3 {
+    color: var(--white);
+}
+
+[data-theme="dark"] .ingredients-list-detail li {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .ingredient-quantity {
+    color: #81c784;
+}
+
+[data-theme="dark"] .ingredient-name {
+    color: var(--white);
+}
+
+[data-theme="dark"] .instruction-step {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(129, 199, 132, 0.3);
+    color: var(--white);
+}
+
+[data-theme="dark"] .instruction-step p {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+[data-theme="dark"] .step-number {
+    background: linear-gradient(145deg, #81c784 0%, #66bb6a 100%);
+}
+
+[data-theme="dark"] .available-ingredient {
+    background: linear-gradient(145deg, rgba(129, 199, 132, 0.15) 0%, rgba(102, 187, 106, 0.15) 100%);
+    border-left-color: #81c784 !important;
+}
+
+[data-theme="dark"] .allergen-ingredient {
+    background: linear-gradient(145deg, rgba(239, 83, 80, 0.15) 0%, rgba(229, 115, 115, 0.15) 100%);
+    border-left-color: #ef5350 !important;
+}
+
+[data-theme="dark"] .nutrition-item {
+    background: linear-gradient(145deg, rgba(129, 199, 132, 0.1) 0%, rgba(102, 187, 106, 0.1) 100%);
+    border: 1px solid rgba(129, 199, 132, 0.2);
+    color: var(--white);
+}
+
+[data-theme="dark"] .loading {
+    color: #81c784;
+}

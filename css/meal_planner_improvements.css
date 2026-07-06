@@ -1,0 +1,545 @@
+/* Meal Planner UI Improvements */
+
+/* Enhanced calendar grid */
+.calendar-grid {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    min-width: 980px;
+}
+
+.calendar-header {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(140px, 1fr));
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    font-weight: 600;
+    width: 100%;
+}
+
+.day-header {
+    padding: 1.25rem 0.5rem;
+    text-align: center;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    min-width: 140px;
+    flex: 1;
+}
+
+.day-header:last-child {
+    border-right: none;
+}
+
+.calendar-body {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(140px, 1fr));
+    flex: 1;
+    min-height: 600px;
+    gap: 1px;
+    background: var(--light-gray);
+    padding: 1px;
+    width: 100%;
+}
+
+/* Enhanced day cells - much bigger */
+.day-cell {
+    background: white;
+    min-height: 180px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.day-cell:hover {
+    background: rgba(52, 152, 219, 0.02);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.day-cell.drop-zone {
+    background: rgba(52, 152, 219, 0.1);
+    border: 2px dashed var(--secondary-color);
+}
+
+.day-date {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    position: relative;
+}
+
+.day-date.today {
+    color: var(--accent-color);
+}
+
+.day-date.today::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--accent-color);
+    border-radius: 1px;
+}
+
+/* Meal sections in each day */
+.meals-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.meal-section {
+    background: var(--light-gray);
+    border-radius: 8px;
+    padding: 0.75rem;
+    min-height: 45px;
+    border-left: 4px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.meal-section.breakfast {
+    border-left-color: #f39c12;
+    background: rgba(243, 156, 18, 0.05);
+}
+
+.meal-section.lunch {
+    border-left-color: #27ae60;
+    background: rgba(39, 174, 96, 0.05);
+}
+
+.meal-section.dinner {
+    border-left-color: #8e44ad;
+    background: rgba(142, 68, 173, 0.05);
+}
+
+.meal-section.snack {
+    border-left-color: #e74c3c;
+    background: rgba(231, 76, 60, 0.05);
+}
+
+.meal-type-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+    color: var(--dark-gray);
+}
+
+.meal-section.breakfast .meal-type-label {
+    color: #f39c12;
+}
+
+.meal-section.lunch .meal-type-label {
+    color: #27ae60;
+}
+
+.meal-section.dinner .meal-type-label {
+    color: #8e44ad;
+}
+
+.meal-section.snack .meal-type-label {
+    color: #e74c3c;
+}
+
+/* Planned recipes in meal sections */
+.planned-recipe {
+    background: white;
+    padding: 0.75rem;
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.planned-recipe:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-color: var(--secondary-color);
+}
+
+.planned-recipe:last-child {
+    margin-bottom: 0;
+}
+
+.recipe-title {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--primary-color);
+    margin-bottom: 0.25rem;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.recipe-meta-small {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--medium-gray);
+    margin-bottom: 0.5rem;
+}
+
+.recipe-servings {
+    background: rgba(52, 152, 219, 0.1);
+    color: var(--secondary-color);
+    padding: 0.125rem 0.375rem;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.remove-recipe {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.25rem;
+    width: 20px;
+    height: 20px;
+    border: none;
+    background: rgba(231, 76, 60, 0.1);
+    color: var(--accent-color);
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.planned-recipe:hover .remove-recipe {
+    opacity: 1;
+}
+
+.remove-recipe:hover {
+    background: var(--accent-color);
+    color: white;
+    transform: scale(1.1);
+}
+
+/* Empty meal sections */
+.meal-section:empty::after {
+    content: 'Drop recipe here';
+    color: var(--medium-gray);
+    font-size: 0.8rem;
+    font-style: italic;
+    text-align: center;
+    padding: 1rem 0;
+    display: block;
+}
+
+.meal-section.breakfast:empty::after {
+    content: '🌅 Breakfast';
+}
+
+.meal-section.lunch:empty::after {
+    content: '🌞 Lunch';
+}
+
+.meal-section.dinner:empty::after {
+    content: '🌙 Dinner';
+}
+
+.meal-section.snack:empty::after {
+    content: '🍎 Snack';
+}
+
+/* Recipe sidebar improvements */
+.recipe-sidebar {
+    min-width: 320px;
+    width: 320px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    padding: 1.5rem;
+    margin-right: 1.5rem;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    height: fit-content;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.sidebar-recipe {
+    background: var(--light-gray);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    cursor: grab;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    position: relative;
+}
+
+.sidebar-recipe:hover {
+    background: white;
+    border-color: var(--secondary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.15);
+}
+
+.sidebar-recipe:active {
+    cursor: grabbing;
+    transform: rotate(2deg) scale(0.98);
+}
+
+.sidebar-recipe h4 {
+    color: var(--primary-color);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+}
+
+.sidebar-recipe .recipe-meta {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.sidebar-recipe .recipe-meta span {
+    background: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--dark-gray);
+}
+
+.sidebar-recipe .recipe-rating {
+    color: var(--warning-color);
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+/* Meal planner grid layout */
+.meal-planner-grid {
+    display: flex;
+    gap: 1.5rem;
+    height: auto;
+    min-height: 600px;
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Responsive improvements */
+@media (max-width: 1200px) {
+    .recipe-sidebar {
+        width: 280px;
+    }
+    
+    .day-cell {
+        min-height: 160px;
+        padding: 0.75rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .meal-planner-grid {
+        flex-direction: column;
+        height: auto;
+    }
+    
+    .recipe-sidebar {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 1.5rem;
+        order: 2;
+    }
+    
+    .calendar-grid {
+        order: 1;
+    }
+    
+    .calendar-body {
+        min-height: 400px;
+    }
+    
+    .day-cell {
+        min-height: 120px;
+        padding: 0.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .calendar-body {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+        padding: 0.5rem;
+    }
+    
+    .calendar-header {
+        display: none;
+    }
+    
+    .day-cell {
+        min-height: auto;
+        padding: 1rem;
+    }
+    
+    .day-cell::before {
+        content: attr(data-day-name);
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: var(--primary-color);
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+}
+
+/* Drag and drop visual feedback */
+.sidebar-recipe.dragging {
+    opacity: 0.7;
+    transform: rotate(5deg) scale(1.05);
+    z-index: 1000;
+}
+
+.day-cell.drag-over {
+    background: rgba(52, 152, 219, 0.1);
+    border: 2px dashed var(--secondary-color);
+}
+
+.day-cell.drag-over::after {
+    content: 'Drop here';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--secondary-color);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    z-index: 10;
+}
+
+/* Planning tips styling */
+.planning-tips {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, rgba(52, 152, 219, 0.05), rgba(39, 174, 96, 0.05));
+    border-radius: 12px;
+    border: 1px solid rgba(52, 152, 219, 0.1);
+}
+
+.planning-tips h4 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.planning-tips ul {
+    list-style: none;
+    padding: 0;
+}
+
+.planning-tips li {
+    padding: 0.5rem 0;
+    color: var(--dark-gray);
+    font-size: 0.9rem;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.planning-tips li::before {
+    content: '✨';
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+}
+
+/* Week navigation improvements */
+.week-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.week-navigation h2 {
+    color: var(--primary-color);
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.week-nav-buttons {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.week-nav-btn {
+    background: linear-gradient(135deg, var(--secondary-color), var(--info-color));
+    color: white;
+    border: none;
+    padding: 0.75rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    box-shadow: 0 2px 8px rgba(52, 152, 219, 0.2);
+}
+
+.week-nav-btn:hover {
+    background: linear-gradient(135deg, var(--info-color), #0f6674);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.3);
+}
+
+.current-week {
+    font-size: 1.1rem;
+    color: var(--dark-gray);
+    font-weight: 500;
+    margin: 0 1rem;
+}
+
+.generate-shopping-list {
+    background: linear-gradient(135deg, var(--success-color), #219a52);
+    color: white;
+    border: none;
+    padding: 0.875rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 2px 8px rgba(39, 174, 96, 0.2);
+}
+
+.generate-shopping-list:hover {
+    background: linear-gradient(135deg, #219a52, #1e7e34);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(39, 174, 96, 0.3);
+}

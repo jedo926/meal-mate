@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account - Meal Mate</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/universal-buttons.css">
+    <!-- Enhanced UI Styles -->
+    <link rel="stylesheet" href="css/enhanced_buttons.css">
+    <link rel="stylesheet" href="css/meal_planner_improvements.css">
+    <link rel="stylesheet" href="css/meal_plan_modal.css">
+    <!-- Dark Mode Styles -->
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo" onclick="navigateToHome()">
+                <img src="chef-logo.png" alt="Meal Mate Logo" />
+                <h1>Meal Mate</h1>
+            </div>
+            <div class="nav-search">
+                <input type="text" id="global-search" placeholder="Search recipes..." class="nav-search-input">
+                <button type="button" class="nav-search-btn" onclick="performGlobalSearch()">🔍</button>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="dashboard.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="cuisines.html" class="nav-link">Cuisines</a></li>
+                <li class="nav-item"><a href="meal-planner.html" class="nav-link">Meal Planner</a></li>
+                <li class="nav-item"><a href="favorites.html" class="nav-link">Favorites</a></li>
+                <li class="nav-item"><a href="account.html" class="nav-link active">Account</a></li>
+                <li class="nav-item"><button id="auth-btn" class="auth-btn">Sign In</button></li>
+                <li class="nav-item"><button class="theme-toggle" title="Switch to Dark Mode">🌙</button></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <header class="page-header">
+                <h1>Account Settings</h1>
+                <p>Manage your profile and preferences</p>
+            </header>
+
+            <div class="account-sections">
+                <div class="account-section">
+                    <h2>Profile Information</h2>
+                    <form id="profile-form">
+                        <div class="form-group">
+                            <label for="username">Username:</label>
+                            <input type="text" id="username" name="username">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" name="email" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="cooking-experience">Cooking Experience:</label>
+                            <select id="cooking-experience" name="cooking_experience">
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate">Intermediate</option>
+                                <option value="advanced">Advanced</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="primary-btn">Update Profile</button>
+                    </form>
+                </div>
+
+                <div class="account-section">
+                    <h2>Change Password</h2>
+                    <form id="password-form">
+                        <div class="form-group">
+                            <label for="new-password">New Password:</label>
+                            <div class="password-field-wrapper">
+                                <input type="password" id="new-password" name="new_password" required>
+                                <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('new-password')">👁️</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirm-password">Confirm New Password:</label>
+                            <div class="password-field-wrapper">
+                                <input type="password" id="confirm-password" name="confirm_password" required>
+                                <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('confirm-password')">👁️</button>
+                            </div>
+                        </div>
+                        <button type="submit" class="primary-btn">Change Password</button>
+                    </form>
+                </div>
+
+                <div class="account-section">
+                    <h2>Dietary Preferences</h2>
+                    <form id="preferences-form">
+                        <div class="preferences-group">
+                            <h3>Cuisine Preferences</h3>
+                            <div class="checkbox-grid" id="cuisine-preferences">
+                                <!-- Dynamically populated -->
+                            </div>
+                        </div>
+                        <div class="preferences-group">
+                            <h3>Dietary Restrictions</h3>
+                            <div class="checkbox-grid" id="dietary-restrictions">
+                                <!-- Dynamically populated -->
+                            </div>
+                        </div>
+                        <button type="submit" class="primary-btn">Update Preferences</button>
+                    </form>
+                </div>
+
+                <div class="account-section">
+                    <h2>Allergies & Food Restrictions</h2>
+                    <form id="allergies-form">
+                        <div class="form-group">
+                            <label for="allergies-dropdown">Add Allergies:</label>
+                            <div style="display: flex; gap: 0.5rem; align-items: center;">
+                                <select id="allergies-dropdown" style="flex: 1;">
+                                    <option value="">Select an allergen...</option>
+                                    <!-- Dynamically populated -->
+                                </select>
+                                <button type="button" id="add-allergy" class="secondary-btn">Add</button>
+                            </div>
+                            <small>Select any food allergies or restrictions you have</small>
+                        </div>
+                        <div class="allergies-list" id="user-allergies">
+                            <!-- Dynamically populated -->
+                        </div>
+                        <button type="submit" class="primary-btn">Save Allergies</button>
+                    </form>
+                </div>
+
+                <div class="account-section">
+                    <h2>Available Ingredients</h2>
+                    <form id="ingredients-form">
+                        <div class="form-group">
+                            <label for="ingredients-dropdown">Add Ingredients:</label>
+                            <div style="display: flex; gap: 0.5rem; align-items: center;">
+                                <select id="ingredients-dropdown" style="flex: 1;">
+                                    <option value="">Select an ingredient...</option>
+                                    <!-- Dynamically populated -->
+                                </select>
+                                <button type="button" id="add-ingredient" class="secondary-btn">Add</button>
+                            </div>
+                            <small>Select ingredients you commonly have available at home</small>
+                        </div>
+                        <div class="ingredients-list" id="available-ingredients">
+                            <!-- Dynamically populated -->
+                        </div>
+                        <button type="submit" class="primary-btn">Save Ingredients</button>
+                    </form>
+                </div>
+
+                <div class="account-section">
+                    <h2>Account Actions</h2>
+                    <div class="account-actions">
+                        <button id="retake-questionnaire" class="secondary-btn">Retake Preferences Quiz</button>
+                        <button id="export-data" class="secondary-btn">Export My Data</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="confirm-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3 id="confirm-title">Confirm Action</h3>
+                <p id="confirm-message">Are you sure you want to perform this action?</p>
+                <div class="modal-actions">
+                    <button id="confirm-yes" class="danger-btn">Yes</button>
+                    <button id="confirm-no" class="secondary-btn">No</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+
+    <script src="js/config.js"></script>
+    <script src="js/simple-auth.js"></script>
+    <script src="js/account.js"></script>
+    <script src="js/theme-switcher.js"></script>
+</body>
+</html>
